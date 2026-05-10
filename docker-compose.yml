@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: HikmahDocs-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - HikmahDocs
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: HikmahDocs-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - HikmahDocs
+
+  qdrant:
+    image: qdrant/qdrant:v1.8.4
+    container_name: cognimesh_qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - cognimesh_network
+
+networks:
+  cognimesh_network:
+    driver: bridge
+
+volumes:
+  mongo_data:
+  redis_data:
+  qdrant_data:
